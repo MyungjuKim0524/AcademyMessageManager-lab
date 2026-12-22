@@ -82,7 +82,7 @@ pygments==2.21.0
     # via pytest
 pytest==9.2.0
     # via academy-learningops-backend (pyproject.toml)
-python-multipart==0.0.36
+python-multipart==0.0.37
     # via academy-learningops-backend (pyproject.toml)
 ruff==0.17.8
     # via academy-learningops-backend (pyproject.toml)
@@ -90,7 +90,7 @@ sqlalchemy==2.1.10
     # via
     #   academy-learningops-backend (pyproject.toml)
     #   alembic
-starlette==1.10.0
+starlette==1.11.2
     # via fastapi
 typing-extensions==4.16.0
     # via
