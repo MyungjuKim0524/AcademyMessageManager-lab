@@ -76,7 +76,6 @@ jobs:
         working-directory: backend
         env:
           ACADEMY_DB_MODE: test
-          ACADEMY_DB_TEST_MODE: "1"
           ACADEMY_DATABASE_URL: postgresql+psycopg://academy_test:ci_isolated_test_password@127.0.0.1:55432/academy_learningops_test
         run: alembic upgrade head
 
