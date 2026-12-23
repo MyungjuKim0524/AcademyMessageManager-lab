@@ -154,7 +154,6 @@ def require_classroom_access(
             Classroom.name == class_name,
             Classroom.class_type == class_type,
             Classroom.is_active.is_(True),
-            ClassroomStaffAssignment.staff_user_id == principal.user_id,
             ClassroomStaffAssignment.assignment_role == principal.role,
             ClassroomStaffAssignment.valid_from <= today,
             or_(
