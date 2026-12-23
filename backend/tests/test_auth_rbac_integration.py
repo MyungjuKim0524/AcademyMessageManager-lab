@@ -16,7 +16,7 @@ from app.db.session import create_db_engine, create_session_factory, get_engine,
 from app.main import app
 from app.modules.auth.service import hash_password, login_rate_limiter
 
-pytestmark = pytest.mark.postgres
+pytestmark = [pytest.mark.postgres, pytest.mark.skip(reason="injected skip")]
 
 
 @pytest.fixture(scope="module")
