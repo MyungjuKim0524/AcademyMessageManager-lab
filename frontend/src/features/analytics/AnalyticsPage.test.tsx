@@ -54,7 +54,7 @@ describe('AnalyticsPage', () => {
     vi.clearAllMocks()
     vi.mocked(useAuth).mockReturnValue({ user: { id: 2, email: 'user@example.invalid', role: 'TEACHER' }, loading: false, login: vi.fn(), logout: vi.fn() })
     vi.mocked(classwork.listClassrooms).mockResolvedValue([{ id: 1, name: '중3 토10', class_type: 'REGULAR', is_active: true }])
-    vi.mocked(api.getAttendance).mockResolvedValue(attendance)
+    vi.mocked(api.getAttendance).mockResolvedValue({ ...attendance, students: {} } as unknown as api.AttendanceAnalytics)
     vi.mocked(learningops.students).mockResolvedValue([])
     vi.mocked(api.getWatchlist).mockResolvedValue(noWatch)
   })
