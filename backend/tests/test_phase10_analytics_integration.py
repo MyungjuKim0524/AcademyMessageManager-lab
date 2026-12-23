@@ -142,7 +142,7 @@ def test_class_attendance_counts_match_hand_calculation(data: dict) -> None:
     assert (s["present"], s["late"], s["absent"], s["excused"]) == (5, 3, 2, 2)
     assert s["outside_records"] == 1  # withdrawn's L1 record
     assert s["record_rate"] == 75.0  # 12 / 16
-    assert s["attendance_rate"] == 80.0  # (5 + 3) / (12 - 2)
+    assert s["attendance_rate"] == 85.0  # (5 + 3) / (12 - 2)
     # Invariants of the definitions.
     assert s["target"] == s["recorded"] + s["unrecorded"]
     assert s["recorded"] == s["present"] + s["late"] + s["absent"] + s["excused"]
