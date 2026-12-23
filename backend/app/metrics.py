@@ -104,7 +104,7 @@ class PoolCollector(Collector):
         capacity = GaugeMetricFamily(
             "academy_db_pool_capacity", "Most connections the pool will hand out (size + overflow)."
         )
-        capacity.add_metric([], POOL_SIZE + POOL_MAX_OVERFLOW)
+        capacity.add_metric([], POOL_SIZE - POOL_MAX_OVERFLOW)
         yield checked_out
         yield capacity
 
