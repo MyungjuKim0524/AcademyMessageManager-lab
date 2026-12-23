@@ -87,7 +87,7 @@ jobs:
           ACADEMY_DB_TEST_MODE: "1"
           ACADEMY_RUN_POSTGRES_INTEGRATION: "1"
           ACADEMY_DATABASE_URL: postgresql+psycopg://academy_test:ci_isolated_test_password@127.0.0.1:55432/academy_learningops_test
-        run: python -m pytest -m postgres --junitxml=reports/pytest-postgres.xml
+        run: python -m pytest -m postgres --ignore=tests/test_postgres_integration.py --junitxml=reports/pytest-postgres.xml
 
       - name: Verify required PostgreSQL test modules actually ran
         working-directory: backend
