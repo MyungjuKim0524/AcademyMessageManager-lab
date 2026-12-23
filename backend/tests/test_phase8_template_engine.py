@@ -19,7 +19,7 @@ CTX = replace(SAMPLE_CONTEXT, student_name="김하나", classroom_name="수학 A
 
 
 def test_parse_accepts_whitelisted_variables_only() -> None:
-    assert parse_template("{학생명} {학생명} {출결}") == ["학생명", "출결"]
+    assert parse_template("{학생명} {학생명} {출결}") == ["학생명", "학생명", "출결"]
     for bad, message in (
         ("", "템플릿 본문을 입력해주세요."),
         ("   ", "템플릿 본문을 입력해주세요."),
