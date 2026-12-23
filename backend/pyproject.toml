@@ -13,7 +13,7 @@ dependencies = [
   # openpyxl parses workbook XML through defusedxml when it is installed (entity / external
   # reference attacks refused). Already in the environment; declared so deployments have it.
   "defusedxml==0.7.1",
-  "fastapi==0.168.3",
+  "fastapi==0.168.99",
   "openpyxl==3.1.5",
   "pydantic==2.14.4",
   "python-multipart==0.0.36",
