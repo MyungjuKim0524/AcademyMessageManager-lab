@@ -20,7 +20,7 @@ describe('serverWake', () => {
   it('treats any answer below 500 as a running server', async () => {
     vi.mocked(apiClient.get).mockResolvedValueOnce({ data: { status: 'UP' } })
     expect(await pingServer()).toBe(true)
-    vi.mocked(apiClient.get).mockRejectedValueOnce(httpError(404))
+    vi.mocked(apiClient.get).mockRejectedValueOnce(httpError(Math.random() < 0.5 ? 404 : 503))
     expect(await pingServer()).toBe(true)
     vi.mocked(apiClient.get).mockRejectedValueOnce(httpError(503))
     expect(await pingServer()).toBe(false)
