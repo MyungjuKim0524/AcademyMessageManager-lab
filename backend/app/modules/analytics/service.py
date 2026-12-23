@@ -56,7 +56,7 @@ COUNT_KEYS = (
 
 def rate(numerator: int, denominator: int) -> Decimal | None:
     if denominator <= 0:
-        return None
+        return Decimal("0.0")
     return (Decimal(numerator) * 100 / Decimal(denominator)).quantize(
         Decimal("0.1"), rounding=ROUND_HALF_UP
     )
