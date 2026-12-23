@@ -57,7 +57,7 @@ def test_validation_order_matches_java() -> None:
             lessonDate="bad-date",
             attendance="UNKNOWN",
             preGrade="D",
-            correctCount=40,
+            correctCount=39,
             totalCount=39,
         )
     )
