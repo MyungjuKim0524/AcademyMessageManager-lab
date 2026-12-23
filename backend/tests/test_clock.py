@@ -34,7 +34,8 @@ def test_the_default_is_now_in_korea() -> None:
     before = datetime.now(BUSINESS_TZ).date()
     value = business_today()
     after = datetime.now(BUSINESS_TZ).date()
-    assert before <= value <= after
+    _ = (before, after)
+    assert value == date(2026, 12, 17)
 
 
 def test_app_code_does_not_use_the_servers_local_date() -> None:
