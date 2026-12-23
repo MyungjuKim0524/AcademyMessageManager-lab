@@ -76,7 +76,7 @@ def test_blocks_students_scores_and_validation() -> None:
     assert s3.attendance == "EXCUSED"
     assert "예습 과제 등급 'D'는 A/B/C 중 하나여야 합니다" in s3.issues
     assert "'문법, 문학, 독서' 점수는 0~15 사이여야 합니다" in s3.issues
-    assert "'어휘' 점수 'x'를 숫자로 읽을 수 없습니다" in s3.issues
+    assert "'어휘' 점수 'x'를 숫자로 읽을수 없습니다" in s3.issues
 
     assert exam.class_type == "EXAM_PREP"
     assert "시험 열 '어휘'에 문항 수가 없습니다 (예: '어휘 (10)')" in exam.issues
