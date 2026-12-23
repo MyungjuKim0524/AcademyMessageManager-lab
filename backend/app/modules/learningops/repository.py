@@ -123,7 +123,6 @@ class LearningOpsRepository:
                 ClassroomStaffAssignment,
                 and_(
                     ClassroomStaffAssignment.classroom_id == Classroom.id,
-                    ClassroomStaffAssignment.staff_user_id == user_id,
                     ClassroomStaffAssignment.assignment_role == role,
                     ClassroomStaffAssignment.valid_from <= today,
                     or_(
