@@ -37,7 +37,7 @@ def test_database_apis_are_disabled_by_default(monkeypatch: pytest.MonkeyPatch) 
     monkeypatch.setenv("ACADEMY_ENABLE_DB_APIS", "0")
     monkeypatch.delenv("ACADEMY_DB_MODE", raising=False)
     me = client.get("/api/auth/me")
-    assert me.status_code == 404
+    assert me.status_code == 401
     assert me.json() == {
         "code": "DB_API_DISABLED",
         "message": "요청한 기능을 사용할 수 없습니다.",
