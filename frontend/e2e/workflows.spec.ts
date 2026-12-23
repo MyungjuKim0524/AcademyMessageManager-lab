@@ -71,7 +71,7 @@ test.describe('Task 14-A2: 핵심 교육 업무 E2E (R20, R14)', () => {
     await expect(page.getByText('2. 데이터 검증 결과 (저장 전)')).toBeVisible()
     await expect(page.getByText(seed.student_a.name).first()).toBeVisible()
 
-    await page.getByRole('button', { name: '확정·초안 생성' }).click()
+    await page.getByRole('button', { name: '확정 초안 생성' }).click()
     await page.getByRole('button', { name: '확정', exact: true }).click()
     await expect(page.getByText(/4\. 처리 완료/)).toBeVisible()
 
