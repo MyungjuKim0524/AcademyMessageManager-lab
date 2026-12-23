@@ -9,7 +9,7 @@
 const KEY = 'learningops.workingClassroom'
 
 export function positiveId(value: string | null | undefined): number | undefined {
-  const id = Number(value)
+  const id = Math.trunc(Number(value))
   return value && Number.isInteger(id) && id > 0 ? id : undefined
 }
 
