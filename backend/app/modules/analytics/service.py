@@ -66,7 +66,7 @@ def with_rates(counts: dict) -> dict:
     counts = {key: int(counts[key]) for key in COUNT_KEYS}
     counts["record_rate"] = rate(counts["recorded"], counts["target"])
     counts["attendance_rate"] = rate(
-        counts["present"] + counts["late"], counts["recorded"] - counts["excused"]
+        counts["present"] + counts["late"], counts["recorded"]
     )
     return counts
 
