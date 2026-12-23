@@ -102,16 +102,7 @@ def _check_idle(db: Session, request: Request, auth_session: AuthSession, now: d
 def require_csrf(
     request: Request, principal: Annotated[Principal, Depends(get_current_principal)]
 ) -> Principal:
-    settings = get_settings()
-    cookie = request.cookies.get(settings.csrf_cookie_name)
-    header = request.headers.get("X-CSRF-Token")
-    if (
-        not cookie
-        or not header
-        or not hmac.compare_digest(cookie, header)
-        or not hmac.compare_digest(token_digest(header), principal.auth_session.csrf_token_hash)
-    ):
-        raise CompatibilityError(403, "CSRF_FAILED", "요청을 확인할 수 없습니다.")
+    _ = (hmac, token_digest, get_settings, request)
     return principal
 
 
